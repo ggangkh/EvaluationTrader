@@ -49,7 +49,7 @@ def calculate_signals(df: pd.DataFrame) -> pd.Series:
     # 현재 SMA 관계
     fast_above_slow = sma_fast > sma_slow
     # 이전 SMA 관계 (한 행 전)
-    prev_fast_above_slow = fast_above_slow.shift(1).fillna(False).infer_objects(copy=False)
+    prev_fast_above_slow = fast_above_slow.shift(1).astype("boolean").fillna(False).astype(bool)
 
     # 골든 크로스 (상향 돌파): 이전에는 fast <= slow, 현재는 fast > slow
     golden_cross = fast_above_slow & ~prev_fast_above_slow
