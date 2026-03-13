@@ -51,8 +51,9 @@ def load_strategy(filepath: str = "strategy.py") -> ModuleType:
 
     except RuntimeError:
         raise
-    except (SyntaxError, ImportError) as e:
+    except Exception as e:
         # 로드 실패 시 sys.modules에서 제거 (불완전한 모듈 캐시 방지)
+        # SyntaxError, ImportError, NameError 등 모든 예외를 RuntimeError로 래핑
         sys.modules.pop(module_name, None)
         raise RuntimeError(f"전략 파일 로드 실패: {e}") from e
 

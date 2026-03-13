@@ -86,3 +86,11 @@ class TestRunBacktest:
         """상승 추세에서 초기 매수 시그널은 양수 수익률을 내야 한다"""
         result = run_backtest(sample_df, buy_signals)
         assert result["total_return"] > 0.0
+
+    def test_매도없이_종료시_강제청산됨(self, sample_df):
+        """매수 후 매도 시그널 없이 종료 시 마지막 가격으로 자동 청산되어야 한다"""
+        signals = pd.Series(0.0, index=sample_df.index)
+        signals.iloc[0] = 1.0   # 매수만, 매도 없음
+        result = run_backtest(sample_df, signals)
+        assert result["trades"] == 1
+        assert result["total_return"] > 0.0

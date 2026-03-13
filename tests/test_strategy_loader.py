@@ -47,3 +47,11 @@ class TestLoadStrategy:
 
         with pytest.raises(RuntimeError, match="calculate_signals 함수가 없습니다"):
             load_strategy(filepath=str(incomplete_strategy))
+
+    def test_런타임_오류_파일_처리(self, tmp_path):
+        """실행 시 NameError가 발생하는 파일 로드 시 RuntimeError로 래핑되어야 한다"""
+        bad_runtime = tmp_path / "bad_runtime.py"
+        bad_runtime.write_text("x = undefined_variable\ndef calculate_signals(df): pass\n")
+
+        with pytest.raises(RuntimeError, match="전략 파일 로드 실패"):
+            load_strategy(filepath=str(bad_runtime))

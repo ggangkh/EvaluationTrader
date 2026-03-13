@@ -4,7 +4,6 @@ strategy.py의 시그널을 기반으로 가상 매매를 시뮬레이션하고 
 거래 수수료 및 슬리피지는 MVP 단계에서 미적용.
 """
 import pandas as pd
-import numpy as np
 
 
 def run_backtest(
