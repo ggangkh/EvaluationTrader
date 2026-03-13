@@ -33,7 +33,7 @@ class TestFetchMarketData:
         with patch("data_loader.yf.download") as mock_download:
             mock_download.side_effect = Exception("네트워크 오류")
             with pytest.raises(RuntimeError, match="데이터 수집 실패"):
-                fetch_market_data("BTC-USD", days=5)
+                fetch_market_data("BTC-USD", days=5, retry_delay=0)
 
     def test_mock_데이터로_컬럼_형식_검증(self):
         """mock 데이터를 사용하여 컬럼 타입을 검증한다"""

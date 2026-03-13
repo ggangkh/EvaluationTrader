@@ -38,7 +38,10 @@ def calculate_signals(df: pd.DataFrame) -> pd.Series:
 
     close = df["Close"]
 
-    # SMA 계산 (데이터 부족 시 NaN 발생, 이후 fillna로 처리)
+    # SMA 계산
+    # min_periods=1: 데이터가 window보다 적어도 오류 없이 동작하도록 허용.
+    # 단, 초기 20봉 미만 구간에서는 SMA(20)이 실제 20봉 평균이 아니므로
+    # 이 구간의 크로스오버 신호는 통계적 신뢰성이 낮다. (의도적 설계)
     sma_fast = close.rolling(window=5, min_periods=1).mean()
     sma_slow = close.rolling(window=20, min_periods=1).mean()
 

@@ -33,6 +33,9 @@ def run_backtest(
             "win_rate": 0.0,
         }
 
+    # 인덱스 정렬 보장: LLM이 strategy.py를 수정하여 인덱스가 달라질 경우 대응
+    signals = signals.reindex(df.index, fill_value=0.0)
+
     # 시그널이 모두 0인 경우 (관망)
     non_zero_signals = signals[signals != 0]
     if len(non_zero_signals) == 0:

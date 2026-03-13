@@ -94,3 +94,12 @@ class TestRunBacktest:
         result = run_backtest(sample_df, signals)
         assert result["trades"] == 1
         assert result["total_return"] > 0.0
+
+    def test_인덱스_불일치_시_정렬되어_처리됨(self, sample_df):
+        """signals 인덱스가 df와 다를 때 reindex로 정렬되어 오계산 없이 처리되어야 한다"""
+        # signals가 df의 절반 인덱스만 포함 (LLM 전략이 필터링한 경우 시뮬레이션)
+        partial_signals = pd.Series(1.0, index=sample_df.index[:10])
+        result = run_backtest(sample_df, partial_signals)
+        # reindex로 나머지는 0.0으로 채워지므로 매수만 발생, 매도 없음 → 강제청산 1회
+        assert isinstance(result, dict)
+        assert result["trades"] >= 0

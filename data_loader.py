@@ -8,12 +8,13 @@ import yfinance as yf
 import pandas as pd
 
 
-def fetch_market_data(symbol: str, days: int = 5) -> pd.DataFrame:
+def fetch_market_data(symbol: str, days: int = 5, retry_delay: float = 2.0) -> pd.DataFrame:
     """지정한 심볼의 최근 OHLCV 데이터를 가져온다.
 
     Args:
         symbol: 주식/암호화폐 심볼 (예: "BTC-USD")
         days: 최근 몇 일 데이터를 가져올지 (기본값: 5)
+        retry_delay: 재시도 간 대기 시간(초). 테스트에서 0으로 전달 가능 (기본값: 2.0)
 
     Returns:
         Open, High, Low, Close, Volume 컬럼을 포함한 DataFrame.
@@ -23,7 +24,6 @@ def fetch_market_data(symbol: str, days: int = 5) -> pd.DataFrame:
         RuntimeError: 최대 재시도 횟수 초과 시
     """
     max_retries = 3
-    retry_delay = 2  # 초
 
     for attempt in range(max_retries):
         try:
